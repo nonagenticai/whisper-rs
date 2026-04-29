@@ -642,7 +642,7 @@ impl<'a, 'b> FullParams<'a, 'b> {
                 // Raw pointer
                 let closure = Box::into_raw(closure);
 
-                self.fp.abort_callback = Some(trampoline::<F>);
+                self.fp.abort_callback = Some(trampoline::<Box<dyn FnMut() -> bool>>);
                 self.fp.abort_callback_user_data = closure as *mut c_void;
                 self.abort_callback_safe = None;
             }
